@@ -1,11 +1,11 @@
 {
-  "name": "fetchj",
+  "name": "fetchuri",
   "version": "0.0.1",
   "description": "Universal URI content fetcher (http/https/file/data) for Node.js and browsers",
   "main": "index.js",
   "browser": "index.js",
   "bin": {
-    "fetchj": "./cli.js"
+    "fetchuri": "./cli.js"
   },
   "type": "module",
   "scripts": {

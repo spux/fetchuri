@@ -38,7 +38,7 @@ function fetchDataURI(uri) {
   return decodeURIComponent(data)
 }
 
-export default async function fetchj(uri, options = {}) {
+export default async function fetchuri(uri, options = {}) {
   if (!uri) throw new Error('URI is required')
 
   if (uri.startsWith('data:')) {

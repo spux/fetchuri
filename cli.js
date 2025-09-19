@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 
-import fetchj from './index.js'
+import fetchuri from './index.js'
 
 async function main() {
   const args = process.argv.slice(2)
 
   if (args.length === 0 || args[0] === '-h' || args[0] === '--help') {
-    console.log('Usage: fetchj <uri> [options]')
+    console.log('Usage: fetchuri <uri> [options]')
     console.log('')
     console.log('Fetch content from any URI (http/https/file/data)')
     console.log('')
@@ -25,13 +25,13 @@ async function main() {
     console.log('  */*                 Accept any content type (default)')
     console.log('')
     console.log('Examples:')
-    console.log('  fetchj https://api.github.com/users/github')
-    console.log('  fetchj https://api.example.com/data --accept application/json')
-    console.log('  fetchj https://example.com --header "User-Agent: fetchj/0.0.1"')
-    console.log('  fetchj file:///etc/hosts')
-    console.log('  fetchj data:text/plain,Hello%20World')
-    console.log('  fetchj https://api.example.com/data.json --json')
-    console.log('  fetchj https://example.com -o index.html')
+    console.log('  fetchuri https://api.github.com/users/github')
+    console.log('  fetchuri https://api.example.com/data --accept application/json')
+    console.log('  fetchuri https://example.com --header "User-Agent: fetchuri/0.0.1"')
+    console.log('  fetchuri file:///etc/hosts')
+    console.log('  fetchuri data:text/plain,Hello%20World')
+    console.log('  fetchuri https://api.example.com/data.json --json')
+    console.log('  fetchuri https://example.com -o index.html')
     process.exit(0)
   }
 
@@ -62,7 +62,7 @@ async function main() {
   }
 
   try {
-    const content = await fetchj(uri, { headers })
+    const content = await fetchuri(uri, { headers })
 
     let output = content
     if (isJson) {

@@ -1,61 +1,61 @@
-# fetchj
+# fetchuri
 
 Universal content fetcher for any URI type (http/https/file/data) that works in both Node.js and browsers.
 
 ## Installation
 
 ```bash
-npm install fetchj
+npm install fetchuri
 
 # Or install globally for CLI usage
-npm install -g fetchj
+npm install -g fetchuri
 ```
 
 ## CLI Usage
 
 ```bash
 # Fetch any URI from the command line
-fetchj https://api.github.com/users/github
+fetchuri https://api.github.com/users/github
 
 # Set Accept header for content negotiation
-fetchj https://api.example.com/data --accept application/json
+fetchuri https://api.example.com/data --accept application/json
 
 # Add custom headers
-fetchj https://api.example.com --header "Authorization: Bearer token123"
-fetchj https://api.example.com -H "User-Agent: fetchj/0.0.1" -H "Accept: text/html"
+fetchuri https://api.example.com --header "Authorization: Bearer token123"
+fetchuri https://api.example.com -H "User-Agent: fetchuri/0.0.1" -H "Accept: text/html"
 
 # Pretty-print JSON
-fetchj https://api.example.com/data.json --json
+fetchuri https://api.example.com/data.json --json
 
 # Save to file
-fetchj https://example.com --output index.html
+fetchuri https://example.com --output index.html
 
 # Fetch local file
-fetchj file:///etc/hosts
+fetchuri file:///etc/hosts
 
 # Decode data URI
-fetchj "data:text/plain,Hello%20World"
+fetchuri "data:text/plain,Hello%20World"
 
 # Show help
-fetchj --help
+fetchuri --help
 ```
 
 ## Library Usage
 
 ```javascript
-import fetchj from 'fetchj'
+import fetchuri from 'fetchuri'
 
 // Fetch from HTTP/HTTPS
-const html = await fetchj('https://example.com')
-const json = await fetchj('https://api.example.com/data.json')
+const html = await fetchuri('https://example.com')
+const json = await fetchuri('https://api.example.com/data.json')
 
 // With Accept header for content negotiation
-const jsonData = await fetchj('https://api.example.com/data', {
+const jsonData = await fetchuri('https://api.example.com/data', {
   headers: { 'Accept': 'application/json' }
 })
 
 // With custom headers
-const response = await fetchj('https://api.example.com/data', {
+const response = await fetchuri('https://api.example.com/data', {
   headers: {
     'Accept': 'application/json',
     'Authorization': 'Bearer token123',
@@ -64,19 +64,19 @@ const response = await fetchj('https://api.example.com/data', {
 })
 
 // Fetch from local file
-const config = await fetchj('file:///home/user/config.json')
+const config = await fetchuri('file:///home/user/config.json')
 
 // Fetch from data URI
-const inline = await fetchj('data:text/plain,Hello%20World')
-const base64 = await fetchj('data:application/json;base64,eyJ0ZXN0Ijp0cnVlfQ==')
+const inline = await fetchuri('data:text/plain,Hello%20World')
+const base64 = await fetchuri('data:application/json;base64,eyJ0ZXN0Ijp0cnVlfQ==')
 
 // No protocol defaults to HTTPS
-const page = await fetchj('example.com')  // → https://example.com
+const page = await fetchuri('example.com')  // → https://example.com
 ```
 
 ## API
 
-### `fetchj(uri: string, options?: object): Promise<string>`
+### `fetchuri(uri: string, options?: object): Promise<string>`
 
 Fetches content from any URI and returns it as a string.
 
@@ -95,7 +95,7 @@ Supported protocols:
 
 ```javascript
 try {
-  const content = await fetchj('invalid://uri')
+  const content = await fetchuri('invalid://uri')
 } catch (error) {
   console.error('Fetch failed:', error.message)
 }
